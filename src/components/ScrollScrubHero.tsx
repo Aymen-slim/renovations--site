@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { HeaderQuickFunnel } from "./HeaderQuickFunnel";
 import "./ScrollScrubHero.css";
@@ -14,7 +14,7 @@ const REDUCED_MOTION_POSTER = "/media/hero-final-desktop.jpg";
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
 export function ScrollScrubHero() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const rootRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const [activeBeat, setActiveBeat] = useState(0);
@@ -22,6 +22,12 @@ export function ScrollScrubHero() {
 
   const beats = t.hero.beats;
   const currentBeat = beats[activeBeat] ?? beats[0];
+
+  const scrollToMobileFunnel = () => {
+    document
+      .getElementById("mobile-quick-funnel")
+      ?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+  };
 
   const jumpToBeat = (index: number) => {
     const root = rootRef.current;
@@ -51,7 +57,7 @@ export function ScrollScrubHero() {
     }
 
     const coarsePointer = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-    const smallViewport = window.matchMedia("(max-width: 860px)");
+    const smallViewport = window.matchMedia("(max-width: 1023px)");
     const isMobile = () => coarsePointer || smallViewport.matches;
     const sourceFor = () => (isMobile() ? MOBILE_CLIP : DESKTOP_CLIP);
 
@@ -142,8 +148,17 @@ export function ScrollScrubHero() {
         video.addEventListener(
           "loadeddata",
           () => {
-            if (userReady && videoEl === video && loadedSource === source) {
-              void primeVideo(video);
+            if (videoEl === video && loadedSource === source) {
+              if (userReady) {
+                void primeVideo(video);
+              }
+              if (video.currentTime === 0 && target === 0) {
+                try {
+                  video.currentTime = 0.001;
+                } catch {
+                  // Ignore if browser delays initial seek before gesture.
+                }
+              }
             }
           },
           { once: true }
@@ -287,112 +302,182 @@ export function ScrollScrubHero() {
   }, [beats.length]);
 
   return (
-    <section
-      ref={rootRef}
-      aria-label={t.hero.scrollProgressLabel}
-      className="scrub-hero"
-    >
-      <div className="scrub-hero__stage">
-        <div ref={mediaRef} aria-hidden="true" className="scrub-hero__media">
-          <picture className="scrub-hero__picture">
-            {!prefersReducedMotion ? (
-              <source
-                media="(hover: none) and (pointer: coarse), (max-width: 860px)"
-                srcSet={MOBILE_POSTER}
+    <>
+      <section
+        ref={rootRef}
+        aria-label={t.hero.scrollProgressLabel}
+        className="scrub-hero"
+      >
+        <div className="scrub-hero__stage">
+          <div ref={mediaRef} aria-hidden="true" className="scrub-hero__media">
+            <picture className="scrub-hero__picture">
+              {!prefersReducedMotion ? (
+                <source
+                  media="(hover: none) and (pointer: coarse), (max-width: 1023px)"
+                  srcSet={MOBILE_POSTER}
+                />
+              ) : null}
+              <img
+                src={prefersReducedMotion ? REDUCED_MOTION_POSTER : DESKTOP_POSTER}
+                alt=""
+                className="scrub-hero__poster"
+                decoding="async"
+                fetchPriority="high"
               />
-            ) : null}
-            <img
-              src={prefersReducedMotion ? REDUCED_MOTION_POSTER : DESKTOP_POSTER}
-              alt=""
-              className="scrub-hero__poster"
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
-        </div>
+            </picture>
+          </div>
 
-        <div aria-hidden="true" className="scrub-hero__scrim" />
+          <div aria-hidden="true" className="scrub-hero__scrim" />
 
-        <div aria-hidden="true" className="scrub-hero__progress-rail">
-          <span className="scrub-hero__progress-bar" />
-        </div>
+          <div aria-hidden="true" className="scrub-hero__progress-rail">
+            <span className="scrub-hero__progress-bar" />
+          </div>
 
-        <div className="scrub-hero__content mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="grid flex-1 items-center gap-6 lg:grid-cols-12 lg:gap-6">
-            <div className="lg:col-span-6">
-              <p className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[#DFCBB0] uppercase [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
+          <div className="scrub-hero__content mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
+            {/* Mobile & tablet compact top chapter bar — leaves center of video wide open */}
+            <div className="flex items-center justify-between gap-2 lg:hidden">
+              <nav
+                aria-label={t.hero.scrollProgressLabel}
+                className="flex items-center gap-1.5 overflow-x-auto"
+              >
+                {beats.map((beat, index) => (
+                  <button
+                    key={beat.id}
+                    type="button"
+                    onClick={() => jumpToBeat(index)}
+                    aria-current={activeBeat === index ? "step" : undefined}
+                    className={`font-mono-tech shrink-0 cursor-pointer border px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase backdrop-blur-xs transition-colors ${
+                      activeBeat === index
+                        ? "border-[var(--accent-beige)] bg-[var(--accent-beige)] font-semibold text-[var(--accent-beige-ink)]"
+                        : "border-[rgba(247,244,239,0.28)] bg-[rgba(16,15,14,0.4)] text-[#F7F4EF]"
+                    }`}
+                  >
+                    {beat.navLabel}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Desktop layout: unboxed text left, open center gap, embedded funnel right */}
+            <div className="hidden flex-1 items-center gap-6 lg:grid lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[#DFCBB0] uppercase [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
+                  {t.hero.eyebrow}
+                </p>
+
+                <h1 className="mt-3 max-w-[15ch] text-4xl font-semibold tracking-tighter text-[#F7F4EF] leading-[1.03] sm:text-5xl xl:text-[54px] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">
+                  {currentBeat.title}
+                </h1>
+
+                <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#EBE6DE] [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
+                  {currentBeat.body}
+                </p>
+
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {currentBeat.specs.map((spec) => (
+                    <li
+                      key={spec}
+                      className="font-mono-tech border border-[rgba(247,244,239,0.28)] bg-[rgba(24,22,20,0.34)] px-3 py-1.5 text-[11px] text-[#F7F4EF] backdrop-blur-xs"
+                    >
+                      {spec}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <Link
+                    to="/services"
+                    className="group inline-flex items-center gap-2 bg-[var(--accent-beige)] px-5 py-3 text-sm font-semibold text-[var(--accent-beige-ink)] transition-colors hover:bg-[var(--accent-beige-hover)] active:scale-[0.98]"
+                  >
+                    <span>{t.hero.secondaryLink}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+                  </Link>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center border border-[rgba(247,244,239,0.45)] bg-[rgba(24,22,20,0.3)] px-5 py-3 text-sm font-medium text-[#F7F4EF] backdrop-blur-xs transition-colors hover:border-[var(--accent-beige)] hover:text-[var(--accent-beige)]"
+                  >
+                    <span>{t.nav.primaryCta}</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="hidden lg:col-span-1 lg:block" aria-hidden="true" />
+
+              <div className="lg:col-span-5">
+                <HeaderQuickFunnel />
+              </div>
+            </div>
+
+            {/* Mobile & tablet bottom overlay dock — leaves top/middle transformation crystal clear */}
+            <div className="mt-auto lg:hidden">
+              <p className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[#DFCBB0] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
                 {t.hero.eyebrow}
               </p>
 
-              <h1 className="mt-3 max-w-[15ch] text-4xl font-semibold tracking-tighter text-[#F7F4EF] leading-[1.03] sm:text-5xl xl:text-[54px] [text-shadow:0_2px_18px_rgba(0,0,0,0.45)]">
+              <h1 className="mt-2 max-w-[18ch] text-[28px] font-semibold tracking-tighter text-[#F7F4EF] leading-[1.06] sm:text-4xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
                 {currentBeat.title}
               </h1>
 
-              <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-[#EBE6DE] [text-shadow:0_1px_12px_rgba(0,0,0,0.55)]">
+              <p className="mt-2.5 line-clamp-2 max-w-[44ch] text-[13px] leading-relaxed text-[#EBE6DE] sm:text-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
                 {currentBeat.body}
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {currentBeat.specs.map((spec) => (
-                  <li
-                    key={spec}
-                    className="font-mono-tech border border-[rgba(247,244,239,0.28)] bg-[rgba(24,22,20,0.34)] px-3 py-1.5 text-[11px] text-[#F7F4EF] backdrop-blur-xs"
-                  >
-                    {spec}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={scrollToMobileFunnel}
+                  className="inline-flex cursor-pointer items-center gap-1.5 bg-[var(--accent-beige)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-beige-ink)] transition-colors hover:bg-[var(--accent-beige-hover)] active:scale-[0.98]"
+                >
+                  <span>{locale === "no" ? "Prisestimat på 60 sek" : "60-sec Estimate"}</span>
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
                 <Link
                   to="/services"
-                  className="group inline-flex items-center gap-2 bg-[var(--accent-beige)] px-5 py-3 text-sm font-semibold text-[var(--accent-beige-ink)] transition-colors hover:bg-[var(--accent-beige-hover)] active:scale-[0.98]"
+                  className="inline-flex items-center gap-1.5 border border-[rgba(247,244,239,0.45)] bg-[rgba(16,15,14,0.38)] px-4 py-2.5 text-xs font-medium text-[#F7F4EF] backdrop-blur-xs"
                 >
                   <span>{t.hero.secondaryLink}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center border border-[rgba(247,244,239,0.45)] bg-[rgba(24,22,20,0.3)] px-5 py-3 text-sm font-medium text-[#F7F4EF] backdrop-blur-xs transition-colors hover:border-[var(--accent-beige)] hover:text-[var(--accent-beige)]"
-                >
-                  <span>{t.nav.primaryCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
 
-            {/* Open center gap keeps the Happy Wan transformation clearly visible */}
-            <div className="hidden lg:col-span-1 lg:block" aria-hidden="true" />
+            {/* Desktop bottom chapter rail */}
+            <div className="mt-6 hidden items-center justify-between border-t border-[rgba(247,244,239,0.2)] pt-4 lg:flex">
+              <nav aria-label={t.hero.scrollProgressLabel} className="flex items-center gap-6">
+                {beats.map((beat, index) => (
+                  <button
+                    key={beat.id}
+                    type="button"
+                    onClick={() => jumpToBeat(index)}
+                    aria-current={activeBeat === index ? "step" : undefined}
+                    className={`font-mono-tech cursor-pointer text-xs tracking-[0.08em] uppercase transition-colors ${
+                      activeBeat === index
+                        ? "text-[#DFCBB0] underline decoration-2 underline-offset-8"
+                        : "text-[rgba(247,244,239,0.72)] hover:text-[#F7F4EF]"
+                    }`}
+                  >
+                    {beat.navLabel}
+                  </button>
+                ))}
+              </nav>
 
-            <div className="lg:col-span-5">
-              <HeaderQuickFunnel />
+              <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[rgba(247,244,239,0.75)] uppercase">
+                {t.meta.phone} · {t.meta.cityRegion}
+              </span>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-6 hidden items-center justify-between border-t border-[rgba(247,244,239,0.2)] pt-4 lg:flex">
-            <nav aria-label={t.hero.scrollProgressLabel} className="flex items-center gap-6">
-              {beats.map((beat, index) => (
-                <button
-                  key={beat.id}
-                  type="button"
-                  onClick={() => jumpToBeat(index)}
-                  aria-current={activeBeat === index ? "step" : undefined}
-                  className={`font-mono-tech cursor-pointer text-xs tracking-[0.08em] uppercase transition-colors ${
-                    activeBeat === index
-                      ? "text-[#DFCBB0] underline decoration-2 underline-offset-8"
-                      : "text-[rgba(247,244,239,0.72)] hover:text-[#F7F4EF]"
-                  }`}
-                >
-                  {beat.navLabel}
-                </button>
-              ))}
-            </nav>
-
-            <span className="font-mono-tech text-[11px] tracking-[0.08em] text-[rgba(247,244,239,0.75)] uppercase">
-              {t.meta.phone} · {t.meta.cityRegion}
-            </span>
-          </div>
+      {/* Mobile & tablet Quick Estimate Funnel placed cleanly right below the sticky video stage */}
+      <div
+        id="mobile-quick-funnel"
+        className="border-t border-[var(--border-hairline)] bg-[var(--bg-ground)] px-4 py-8 sm:px-6 lg:hidden"
+      >
+        <div className="mx-auto max-w-xl">
+          <HeaderQuickFunnel />
         </div>
       </div>
-    </section>
+    </>
   );
 }

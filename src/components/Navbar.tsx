@@ -16,7 +16,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--border-hairline)] bg-[color-mix(in_srgb,var(--bg-ground)_86%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[64px] max-w-[1360px] items-center justify-between px-4 sm:px-6 md:h-[72px] lg:px-8">
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}

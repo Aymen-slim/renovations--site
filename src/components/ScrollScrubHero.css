@@ -48,7 +48,7 @@
   visibility: hidden;
 }
 
-/* Keep the video crisp and unobstructed; minimal dark edge vignette solely for unboxed text contrast */
+/* Desktop: crisp unobstructed center, subtle left + bottom edge vignette for unboxed copy */
 .scrub-hero__scrim {
   position: absolute;
   inset: 0;
@@ -75,7 +75,7 @@
   left: 0;
   z-index: 20;
   height: 2px;
-  background: rgba(24, 22, 20, 0.14);
+  background: rgba(247, 244, 239, 0.22);
   pointer-events: none;
 }
 
@@ -83,7 +83,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--accent-beige-text);
+  background: var(--accent-beige);
   transform: scaleX(var(--hero-progress));
   transform-origin: left center;
 }
@@ -99,27 +99,53 @@
   padding-bottom: 24px;
 }
 
+/* Mobile & tablet (< 1024px): keep true sticky scroll-scrubbing with an open center video window */
 @media (max-width: 1023px) {
   .scrub-hero {
-    min-height: auto;
+    min-height: 235dvh;
   }
 
   .scrub-hero__stage {
-    position: relative;
-    height: auto;
-    min-height: 100dvh;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
   }
 
-  .scrub-hero__media {
-    position: absolute;
-    inset: 0;
+  .scrub-hero__poster,
+  .scrub-hero__video {
+    object-position: 50% 42%;
+  }
+
+  .scrub-hero__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 15, 14, 0.42) 0%,
+        rgba(16, 15, 14, 0) 18%,
+        rgba(16, 15, 14, 0) 54%,
+        rgba(16, 15, 14, 0.78) 84%,
+        rgba(16, 15, 14, 0.9) 100%
+      );
+  }
+
+  .scrub-hero__progress-rail {
+    top: 64px;
   }
 
   .scrub-hero__content {
-    height: auto;
-    min-height: 100dvh;
-    padding-top: 92px;
-    padding-bottom: 40px;
+    height: 100%;
+    padding-top: 76px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .scrub-hero__progress-rail {
+    top: 72px;
+  }
+
+  .scrub-hero__content {
+    padding-top: 86px;
   }
 }
 
