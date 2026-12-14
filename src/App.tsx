@@ -42,7 +42,10 @@ function RouteEffects() {
 function AppShell() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
+    const isTouchDevice =
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches ||
+      window.matchMedia("(max-width: 1023px)").matches;
+    if (reduceMotion || isTouchDevice) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -63,10 +66,10 @@ function AppShell() {
   }, []);
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[var(--bg-ground)] text-[var(--ink-primary)]">
+    <div className="flex min-h-dvh flex-col overflow-x-clip bg-[var(--bg-ground)] text-[var(--ink-primary)]">
       <RouteEffects />
       <Navbar />
-      <main className="flex-1">
+      <main className="min-w-0 flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/services" element={<ServicesPage />} />

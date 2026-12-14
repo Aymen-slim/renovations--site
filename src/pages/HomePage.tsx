@@ -202,7 +202,7 @@ export function HomePage() {
       <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
         <div className="mx-auto max-w-[1360px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <h2 className="text-3xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-4xl">
                 {t.homePricing.heading}
               </h2>
@@ -210,8 +210,30 @@ export function HomePage() {
                 {t.homePricing.subtext}
               </p>
 
-              <div className="mt-8 overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-elevated)]">
-                <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+              {/* Mobile stacked spec cards — zero horizontal table scrolling on phones */}
+              <div className="mt-8 space-y-3 sm:hidden">
+                {t.homePricing.rows.map((row) => (
+                  <div
+                    key={row.scope}
+                    className="border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-4"
+                  >
+                    <p className="text-sm font-semibold text-[var(--ink-primary)]">
+                      {row.scope}
+                    </p>
+                    <p className="font-mono-tech mt-1.5 text-sm font-semibold text-[var(--accent-beige-text)]">
+                      {row.priceBand}
+                    </p>
+                    <div className="font-mono-tech mt-2 flex items-center justify-between border-t border-[var(--border-hairline)] pt-2 text-xs text-[var(--ink-muted)]">
+                      <span>{row.typicalSize}</span>
+                      <span>{row.timeline}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tablet & desktop table */}
+              <div className="mt-8 hidden overflow-x-auto border border-[var(--border-hairline)] bg-[var(--bg-elevated)] sm:block">
+                <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[var(--border-hairline)] text-[11px] text-[var(--ink-muted)] uppercase">
                       <th className="font-mono-tech px-4 py-3 font-medium">
@@ -263,7 +285,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10">
+            <div className="min-w-0 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10">
               <h2 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)]">
                 {t.testimonials.heading}
               </h2>

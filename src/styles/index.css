@@ -27,14 +27,25 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: auto;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   body {
     margin: 0;
     background-color: var(--bg-ground);
     color: var(--ink-primary);
-    min-height: 100dvh;
+    min-height: 100svh;
     overflow-x: clip;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
   }
 
   ::selection {

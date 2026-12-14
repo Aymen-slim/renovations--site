@@ -232,10 +232,12 @@ export function ScrollScrubHero() {
       if (!videoEl || !ready || videoEl.seeking) {
         return;
       }
-      current += (target - current) * 0.2;
+      const mobile = isMobile();
+      const smoothing = mobile ? 0.26 : 0.2;
+      current += (target - current) * smoothing;
       const duration = videoEl.duration || 1;
       const targetTime = clamp(current, 0, 0.996) * duration;
-      const epsilon = isMobile() ? 0.025 : 0.01;
+      const epsilon = mobile ? 0.032 : 0.01;
       if (Math.abs(videoEl.currentTime - targetTime) > epsilon) {
         try {
           videoEl.currentTime = targetTime;
@@ -334,11 +336,11 @@ export function ScrollScrubHero() {
           </div>
 
           <div className="scrub-hero__content mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-            {/* Mobile & tablet compact top chapter bar — leaves center of video wide open */}
-            <div className="flex items-center justify-between gap-2 lg:hidden">
+            {/* Mobile & tablet compact top chapter bar — fits 3-across with zero horizontal scroll */}
+            <div className="w-full lg:hidden">
               <nav
                 aria-label={t.hero.scrollProgressLabel}
-                className="flex items-center gap-1.5 overflow-x-auto"
+                className="grid w-full grid-cols-3 gap-1.5"
               >
                 {beats.map((beat, index) => (
                   <button
@@ -346,10 +348,10 @@ export function ScrollScrubHero() {
                     type="button"
                     onClick={() => jumpToBeat(index)}
                     aria-current={activeBeat === index ? "step" : undefined}
-                    className={`font-mono-tech shrink-0 cursor-pointer border px-2.5 py-1 text-[10px] tracking-[0.08em] uppercase backdrop-blur-xs transition-colors ${
+                    className={`font-mono-tech min-w-0 truncate cursor-pointer border px-2 py-1.5 text-center text-[10px] tracking-[0.06em] uppercase backdrop-blur-xs transition-colors ${
                       activeBeat === index
                         ? "border-[var(--accent-beige)] bg-[var(--accent-beige)] font-semibold text-[var(--accent-beige-ink)]"
-                        : "border-[rgba(247,244,239,0.28)] bg-[rgba(16,15,14,0.4)] text-[#F7F4EF]"
+                        : "border-[rgba(247,244,239,0.28)] bg-[rgba(16,15,14,0.42)] text-[#F7F4EF]"
                     }`}
                   >
                     {beat.navLabel}
@@ -408,19 +410,21 @@ export function ScrollScrubHero() {
               </div>
             </div>
 
-            {/* Mobile & tablet bottom overlay dock — leaves top/middle transformation crystal clear */}
-            <div className="mt-auto lg:hidden">
-              <p className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[#DFCBB0] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
-                {t.hero.eyebrow}
-              </p>
+            {/* Mobile & tablet bottom overlay dock — fixed min-height prevents jumps between beats */}
+            <div className="mt-auto flex flex-col justify-end lg:hidden">
+              <div className="min-h-[132px] sm:min-h-[144px]">
+                <p className="font-mono-tech text-[10px] font-medium tracking-[0.14em] text-[#DFCBB0] uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
+                  {t.hero.eyebrow}
+                </p>
 
-              <h1 className="mt-2 max-w-[18ch] text-[28px] font-semibold tracking-tighter text-[#F7F4EF] leading-[1.06] sm:text-4xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
-                {currentBeat.title}
-              </h1>
+                <h1 className="mt-2 max-w-[18ch] text-[26px] font-semibold tracking-tighter text-[#F7F4EF] leading-[1.08] sm:text-4xl [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]">
+                  {currentBeat.title}
+                </h1>
 
-              <p className="mt-2.5 line-clamp-2 max-w-[44ch] text-[13px] leading-relaxed text-[#EBE6DE] sm:text-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
-                {currentBeat.body}
-              </p>
+                <p className="mt-2 line-clamp-2 max-w-[44ch] text-[13px] leading-relaxed text-[#EBE6DE] sm:text-sm [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
+                  {currentBeat.body}
+                </p>
+              </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <button
@@ -472,7 +476,7 @@ export function ScrollScrubHero() {
       {/* Mobile & tablet Quick Estimate Funnel placed cleanly right below the sticky video stage */}
       <div
         id="mobile-quick-funnel"
-        className="border-t border-[var(--border-hairline)] bg-[var(--bg-ground)] px-4 py-8 sm:px-6 lg:hidden"
+        className="scroll-mt-[72px] border-t border-[var(--border-hairline)] bg-[var(--bg-ground)] px-4 py-8 sm:px-6 lg:hidden"
       >
         <div className="mx-auto max-w-xl">
           <HeaderQuickFunnel />

@@ -335,7 +335,7 @@ export function HeaderQuickFunnel() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.funnel.namePlaceholder}
-                    className="mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                    className="mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-xs"
                   />
                 </div>
                 <div>
@@ -351,7 +351,7 @@ export function HeaderQuickFunnel() {
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     placeholder={t.funnel.contactPlaceholder}
-                    className="mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3 py-2 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                    className="mt-1 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3 py-2 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-xs"
                   />
                 </div>
               </div>

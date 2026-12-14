@@ -64,13 +64,13 @@ export function PricingPage() {
   };
 
   return (
-    <div className="pt-[72px]">
+    <div className="pt-[64px] md:pt-[72px]">
       <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
           <p className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[var(--accent-beige-text)] uppercase">
             {t.pricingPage.eyebrow}
           </p>
-          <h1 className="mt-3 max-w-[18ch] text-4xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 max-w-[18ch] text-3xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
             {t.pricingPage.heading}
           </h1>
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)]">
@@ -147,9 +147,9 @@ export function PricingPage() {
       {/* Interactive Calculator */}
       <section
         id="calculator"
-        className="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        className="scroll-mt-[80px] border-y border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
-        <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
           <div className="max-w-2xl">
             <h2 className="text-3xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-4xl">
               {t.pricingPage.calculator.heading}
@@ -160,7 +160,7 @@ export function PricingPage() {
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
-            <div className="space-y-8 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6 sm:p-8 lg:col-span-7">
+            <div className="min-w-0 space-y-8 border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-5 sm:p-8 lg:col-span-7">
               <div>
                 <p className="font-mono-tech text-xs font-medium tracking-[0.08em] text-[var(--ink-secondary)] uppercase">
                   {t.pricingPage.calculator.scopeLabel}
@@ -282,8 +282,8 @@ export function PricingPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="sticky top-[96px] border border-[var(--accent-beige-text)] bg-[var(--bg-elevated)] p-6 shadow-[0_12px_32px_rgba(24,22,20,0.06)] sm:p-8">
+            <div className="min-w-0 lg:col-span-5">
+              <div className="border border-[var(--accent-beige-text)] bg-[var(--bg-elevated)] p-6 shadow-[0_12px_32px_rgba(24,22,20,0.06)] sm:p-8 lg:sticky lg:top-[96px]">
                 <p className="font-mono-tech text-xs tracking-[0.12em] text-[var(--accent-beige-text)] uppercase">
                   {t.pricingPage.calculator.resultHeading}
                 </p>

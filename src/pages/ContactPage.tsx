@@ -103,13 +103,13 @@ export function ContactPage() {
   };
 
   return (
-    <div className="pt-[72px]">
+    <div className="pt-[64px] md:pt-[72px]">
       <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
           <p className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[var(--accent-beige-text)] uppercase">
             {t.contactPage.eyebrow}
           </p>
-          <h1 className="mt-3 max-w-[18ch] text-4xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 max-w-[18ch] text-3xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
             {t.contactPage.heading}
           </h1>
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)]">
@@ -121,7 +121,7 @@ export function ContactPage() {
       <section className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Left column: Direct contact + service area */}
-          <div className="space-y-8 lg:col-span-5">
+          <div className="min-w-0 space-y-8 lg:col-span-5">
             <div className="border border-[var(--border-hairline)] bg-[var(--bg-elevated)] p-6">
               <h2 className="font-mono-tech text-xs font-medium tracking-[0.12em] text-[var(--accent-beige-text)] uppercase">
                 {t.contactPage.directTitle}
@@ -179,7 +179,7 @@ export function ContactPage() {
           </div>
 
           {/* Right column: Site visit booking form */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {draft ? (
               <div className="mb-6 flex items-start justify-between gap-4 border border-[var(--accent-beige-text)] bg-[var(--accent-beige-soft)] p-4">
                 <div>
@@ -273,7 +273,7 @@ export function ContactPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t.contactPage.form.namePlaceholder}
-                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -289,7 +289,7 @@ export function ContactPage() {
                       value={municipality}
                       onChange={(e) => setMunicipality(e.target.value)}
                       placeholder={t.contactPage.form.municipalityPlaceholder}
-                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -308,7 +308,7 @@ export function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={t.contactPage.form.phonePlaceholder}
-                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-sm"
                     />
                   </div>
                   <div>
@@ -324,7 +324,7 @@ export function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={t.contactPage.form.emailPlaceholder}
-                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                      className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-sm"
                     />
                   </div>
                 </div>
@@ -386,7 +386,7 @@ export function ContactPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t.contactPage.form.notesPlaceholder}
-                    className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none"
+                    className="mt-1.5 w-full border border-[var(--border-strong)] bg-[var(--bg-ground)] px-3.5 py-2.5 text-base text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-beige-text)] focus:outline-none sm:text-sm"
                   />
                 </div>
 

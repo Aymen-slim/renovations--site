@@ -49,13 +49,13 @@ export function ServicesPage() {
   };
 
   return (
-    <div className="pt-[72px]">
+    <div className="pt-[64px] md:pt-[72px]">
       <section className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="mx-auto max-w-[1360px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
           <p className="font-mono-tech text-xs font-medium tracking-[0.14em] text-[var(--accent-beige-text)] uppercase">
             {t.servicesPage.eyebrow}
           </p>
-          <h1 className="mt-3 max-w-[18ch] text-4xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 max-w-[18ch] text-3xl font-semibold tracking-tighter text-[var(--ink-primary)] sm:text-5xl lg:text-6xl">
             {t.servicesPage.heading}
           </h1>
           <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-[var(--ink-secondary)]">
@@ -71,10 +71,10 @@ export function ServicesPage() {
             <article
               key={service.id}
               id={service.id}
-              className="grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:py-24"
+              className="grid scroll-mt-[84px] gap-10 py-14 lg:grid-cols-12 lg:items-center lg:py-24"
             >
               <div
-                className={`lg:col-span-6 ${
+                className={`min-w-0 lg:col-span-6 ${
                   reversed ? "lg:order-2" : "lg:order-1"
                 }`}
               >
@@ -89,7 +89,7 @@ export function ServicesPage() {
               </div>
 
               <div
-                className={`lg:col-span-6 ${
+                className={`min-w-0 lg:col-span-6 ${
                   reversed ? "lg:order-1 lg:pr-6" : "lg:order-2 lg:pl-6"
                 }`}
               >

@@ -21,8 +21,8 @@ export function BeforeAfterSlider({
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-      <div className="lg:col-span-8">
-        <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] select-none">
+      <div className="min-w-0 lg:col-span-8">
+        <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-surface)] touch-pan-y select-none">
           <img
             src={project.afterImage}
             alt={project.afterAlt}
@@ -66,12 +66,12 @@ export function BeforeAfterSlider({
             value={position}
             aria-label={`${dragHint}: ${project.title}`}
             onChange={(e) => setPosition(Number(e.target.value))}
-            className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+            className="absolute inset-0 h-full w-full touch-pan-y cursor-ew-resize opacity-0"
           />
         </div>
       </div>
 
-      <div className="flex flex-col justify-between lg:col-span-4">
+      <div className="flex min-w-0 flex-col justify-between lg:col-span-4">
         <div>
           <p className="font-mono-tech text-xs tracking-[0.12em] text-[var(--accent-beige-text)] uppercase">
             {project.location}
